@@ -1,0 +1,16 @@
+# Azure deployment settings. Read by the infra repository's deploy-app action.
+# Every name is yours: edit them. "{{env}}" becomes dev / qa / test / prod. Missing resources are created, existing ones are reused.
+# Web app and registry names are unique across ALL of Azure: change them if Azure says the name is taken.
+type: webapp
+location: centralindia
+source_dir: .
+resource_group: vik_{{env}}
+app_name: nanone-fe-{{env}}
+plan_name: nanone-fe-asp-{{env}}
+runtime: NODE:20-lts
+plan_sku: F1                 # F1 = free tier; use B1 or higher for always-on
+app_settings: {}
+# Per-environment overrides (any key above):
+# environments:
+#   prod:
+#     plan_sku: B1
